@@ -1,0 +1,52 @@
+<html>
+    <head>
+        //to bring axios in frontent we dont do npm install axios, we just use the cdn link in the script tag
+      <script src="https://cdn.jsdelivr.net/npm/axios@1.22.0/dist/axios.min.js"></script>
+    </head>
+    <body>
+        <div style="display: flex; justify-content:space-between; padding: 10px 100px;"> 
+            <div id="note">
+                loading...
+            </div>
+            <div>
+                <input type = "text"; id="note-input"/>
+                <button onclick="addtodo()">create new note</button>
+
+            </div>
+        </div>
+        <script>
+            async function addtodo(){
+                await axios.post('http://localhost:3000/notes', {
+                    note: document.getElementById("note-input").value
+                },{
+                    headers : {token: localStorage.getItem("token")} // js accepts objects in key value pair, so we have to pass the token in the form of object with key as token and value as the token stored in local storage
+                })
+
+                // show the updated list of notes after adding a new note
+                const newnode = document.createElement("div");
+                newnode.innerHTML = document.getElementById("note-input").value;
+                newnode.setAttribute("style", "border: 1px solid black; padding: 10px; margin: 10px;")
+                document.getElementById("note").appendChild(newnode);
+                // make it empty after adding the note
+                document.getElementById("note-input").value = " ";
+            }
+
+
+            async function gettodos(){
+                const response = await axios.get('http://localhost:3000/notes' ,{
+                    headers : localStorage.getItem("token")
+                })
+                const notes = response.data.notes;
+                document.getElementById("note").innerHTML = " "
+                for (let i = 0 ; i < notes.length; i++){
+                    
+                    const noteElement = document.createElement("div");
+                    noteElement.innerHTML = notes[i].note;
+                    noteElement.setAttribute("style", "border: 1px solid black; padding: 10px; margin: 10px;")
+                    document.getElementById("note").appendChild(noteElement);
+                }
+            }
+            gettodos();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,21 @@
+<html>
+    <head>
+        <script src="https://cdn.jsdelivr.net/npm/axios@1.22.0/dist/axios.min.js"></script>
+        <script>
+            async function signup(){
+                username = document.getElementById("username").value;
+                password = document.getElementById("password").value;
+               const response = await axios.post("http://localhost:3000/signup",{
+                    username: username,
+                    password : password
+                })
+                window.location = "/signin"
+            }
+        </script>
+    </head>
+    <body>
+        <input type="text" id="username" placeholder="Enter your username">
+        <input type="password" id="password" placeholder="Enter your password">
+        <button onclick="signup()" > sign up</button>
+    </body>
+</html>
